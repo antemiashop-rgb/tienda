@@ -54,8 +54,8 @@
     .brand { display: flex; align-items: center; min-width: 0; }
     .brand img {
       display: block;
-      width: 190px;
-      max-height: 68px;
+      width: 230px;
+      max-height: 82px;
       object-fit: contain;
       object-position: left center;
     }
@@ -388,7 +388,7 @@
 
     @media (max-width: 620px) {
       .header-inner { min-height: 70px; padding: 9px 16px; }
-      .brand img { width: 150px; max-height: 56px; }
+      .brand img { width: 190px; max-height: 70px; }
       .header-note { font-size: 11px; }
       .header-note strong { font-size: 11px; }
       main { padding: 16px 14px 42px; }
@@ -523,8 +523,21 @@
         const clave = normalizar(nombre);
         if (nombre && !categoriasUnicas.has(clave)) categoriasUnicas.set(clave, nombre);
       });
-      const hayOfertas = productos.some(p => p.EnOferta === true && Number(p.PrecioOferta) > 0 && Number(p.PrecioOferta) < Number(p.Precio));
-      const categorias = ['Todos', ...(hayOfertas ? ['Ofertas'] : []), ...categoriasUnicas.values()];
+      // La opción Ofertas solo aparece si existe al menos un producto
+      // marcado con EnOferta=true y con PrecioOferta menor que Precio.
+      const hayOfertas = productos.some(p => {
+        const precio = Number(p.Precio);
+        const precioOferta = Number(p.PrecioOferta);
+        return p.EnOferta === true && Number.isFinite(precio) &&
+          Number.isFinite(precioOferta) && precioOferta > 0 && precioOferta < precio;
+      });
+
+      if (!hayOfertas && categoriaActiva === 'Ofertas') categoriaActiva = 'Todos';
+
+      // Evita duplicar la categoría especial Ofertas.
+      const categoriasNormales = [...categoriasUnicas.values()]
+        .filter(nombre => normalizar(nombre) !== 'ofertas');
+      const categorias = ['Todos', ...(hayOfertas ? ['Ofertas'] : []), ...categoriasNormales];
 
       contenedor.replaceChildren();
 
@@ -629,6 +642,8 @@
       disponibilidadEl.textContent = 'Consulta disponibilidad antes de comprar';
 
       const precio = Number(producto.Precio);
+      // Para activar ofertas, la tabla productos debe incluir EnOferta (boolean)
+      // y PrecioOferta (número). Si no existen, se muestra el precio normal.
       const precioOferta = Number(producto.PrecioOferta);
       const tieneOferta = producto.EnOferta === true && Number.isFinite(precio) &&
         Number.isFinite(precioOferta) && precioOferta > 0 && precioOferta < precio;
