@@ -3,186 +3,661 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Antemia - Catálogo</title>
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Antemia: hogar, tecnología, regalos y más. Encuentra tus productos favoritos y pide por WhatsApp.">
+  <title>Antemia | Hogar, tecnología, regalos y más</title>
+
   <style>
-    * { box-sizing: border-box; }
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      color: #f2f2f2;
-      background-color: #0a0a0a;
-      background-image:
-        radial-gradient(circle at 15% 0%, rgba(180, 120, 255, 0.35), transparent 45%),
-        radial-gradient(circle at 85% 0%, rgba(255, 90, 170, 0.35), transparent 45%);
-      background-repeat: no-repeat;
-      min-height: 100vh;
+    :root {
+      --ink: #211c25;
+      --muted: #77717d;
+      --paper: #ffffff;
+      --soft: #faf8fb;
+      --line: #eee8f0;
+      --purple: #8d429b;
+      --purple-dark: #71347d;
+      --pink: #d77ab5;
+      --shadow: 0 12px 34px rgba(43, 26, 48, .07);
+      --radius: 20px;
     }
-    header { padding: 24px 20px 10px; text-align: center; }
-    header img { max-width: 220px; width: 60%; height: auto; }
-    header p { margin: 8px 0 0; color: #cfc6e6; }
-    .controles { max-width: 1100px; margin: 0 auto; padding: 10px 20px 0; }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--soft);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+
+    .site-header {
+      background: rgba(255,255,255,.94);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+    }
+    .header-inner {
+      max-width: 1180px;
+      min-height: 82px;
+      margin: auto;
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand { display: flex; align-items: center; min-width: 0; }
+    .brand img {
+      display: block;
+      width: 154px;
+      max-height: 58px;
+      object-fit: contain;
+      object-position: left center;
+    }
+    .header-note {
+      color: var(--muted);
+      font-size: 13px;
+      text-align: right;
+    }
+    .header-note strong {
+      display: block;
+      color: var(--ink);
+      font-size: 13px;
+      margin-bottom: 3px;
+    }
+
+    main { max-width: 1180px; margin: auto; padding: 28px 22px 60px; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(28px, 5vw, 58px);
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 88% 8%, rgba(215,122,181,.23), transparent 34%),
+        radial-gradient(circle at 8% 100%, rgba(141,66,155,.12), transparent 38%),
+        #fff;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--purple);
+      background: #f7edf8;
+      border: 1px solid #f0e0f2;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      max-width: 650px;
+      margin: 18px 0 12px;
+      font-size: clamp(32px, 5vw, 54px);
+      line-height: 1.06;
+      letter-spacing: -1.8px;
+    }
+    .hero h1 span {
+      background: linear-gradient(100deg, var(--purple), var(--pink));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p {
+      max-width: 560px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin: 0;
+      font-size: 15px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .primary-link, .secondary-link {
+      min-height: 46px;
+      padding: 0 19px;
+      border-radius: 12px;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+      font-weight: 750;
+      font-size: 14px;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .primary-link {
+      color: #fff;
+      background: linear-gradient(100deg, var(--purple-dark), var(--purple), var(--pink));
+      box-shadow: 0 8px 18px rgba(141,66,155,.2);
+    }
+    .secondary-link { color: var(--purple-dark); background: #fff; border: 1px solid var(--line); }
+    .primary-link:hover, .secondary-link:hover { transform: translateY(-2px); }
+
+    .catalog-section { padding-top: 38px; }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .section-heading h2 { margin: 0; font-size: clamp(23px, 3vw, 30px); letter-spacing: -.7px; }
+    .section-heading p { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+    .product-count { color: var(--muted); font-size: 13px; white-space: nowrap; }
+
+    .controls {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 5px 20px rgba(43,26,48,.035);
+    }
+    .search-wrap { position: relative; }
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #938a98;
+      font-size: 18px;
+      pointer-events: none;
+    }
     #buscar {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 120, 190, 0.45);
-      background: #151515;
-      color: #fff;
-      font-size: 16px;
+      min-height: 49px;
+      padding: 0 15px 0 44px;
+      color: var(--ink);
+      background: #faf8fb;
+      border: 1px solid var(--line);
+      border-radius: 12px;
       outline: none;
+      font-size: 15px;
     }
-    #buscar::placeholder { color: #888; }
-    #categorias { display: flex; gap: 8px; overflow-x: auto; padding: 12px 0 4px; }
+    #buscar:focus { border-color: #c58bce; box-shadow: 0 0 0 3px rgba(141,66,155,.09); }
+    #buscar::placeholder { color: #a39ba7; }
+    #categorias {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 13px 1px 2px;
+      scrollbar-width: thin;
+      scrollbar-color: #ddc6e1 transparent;
+    }
     .chip {
       flex: 0 0 auto;
-      padding: 8px 14px;
+      padding: 9px 15px;
+      border: 1px solid var(--line);
       border-radius: 999px;
-      border: 1px solid rgba(201, 163, 255, 0.5);
-      background: transparent;
-      color: #d9c4ff;
-      font-size: 14px;
+      background: #fff;
+      color: #655b69;
       cursor: pointer;
+      font-size: 13px;
+      font-weight: 650;
+      transition: .18s ease;
     }
-    .chip.activo { background: linear-gradient(90deg, #b478ff, #ff5aaa); color: #fff; border-color: transparent; }
-    #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; padding: 20px; max-width: 1100px; margin: 0 auto; }
+    .chip:hover { border-color: #d8b8df; color: var(--purple-dark); }
+    .chip.activo {
+      color: #fff;
+      border-color: transparent;
+      background: linear-gradient(100deg, var(--purple-dark), var(--purple), var(--pink));
+      box-shadow: 0 5px 12px rgba(141,66,155,.18);
+    }
+
+    #msg {
+      display: none;
+      margin: 20px 0 0;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.6;
+    }
+    #grid {
+      display: grid;
+      grid-template-columns: repeat( auto-fill, minmax(220px, 1fr) );
+      gap: 18px;
+      margin-top: 20px;
+    }
     .card {
-      background: #151515;
-      border: 1px solid rgba(255, 120, 190, 0.35);
-      border-radius: 14px;
+      min-width: 0;
       overflow: hidden;
-      box-shadow: 0 4px 18px rgba(255, 90, 170, 0.12);
       display: flex;
       flex-direction: column;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 6px 22px rgba(43,26,48,.045);
+      transition: transform .22s ease, box-shadow .22s ease;
     }
-    .galeria { position: relative; }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .galeria { position: relative; overflow: hidden; background: #f5f1f6; }
     .fotos {
       display: flex;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       scrollbar-width: none;
+      overscroll-behavior-x: contain;
     }
     .fotos::-webkit-scrollbar { display: none; }
-    .fotos img { flex: 0 0 100%; width: 100%; height: 200px; object-fit: cover; scroll-snap-align: center; background: #222; }
-    .puntos { position: absolute; bottom: 8px; left: 0; right: 0; display: flex; justify-content: center; gap: 6px; pointer-events: none; }
-    .punto { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.45); }
-    .punto.activo { background: #ff7ab8; }
-    .info { padding: 12px; display: flex; flex-direction: column; flex: 1; }
-    .info h3 { margin: 0 0 6px; font-size: 17px; color: #fff; }
-    .cat { font-size: 12px; color: #c9a3ff; text-transform: uppercase; letter-spacing: 1px; }
-    .desc { font-size: 14px; color: #bdbdbd; margin: 8px 0; flex: 1; }
-    .precio { font-weight: bold; font-size: 19px; color: #ff7ab8; margin-bottom: 10px; }
-    .btn { display: block; text-align: center; background: #25d366; color: #fff; text-decoration: none; padding: 10px; border-radius: 8px; font-weight: bold; }
-    .btn:active { background: #1da851; }
-    #msg { text-align: center; padding: 30px; color: #cfc6e6; }
+    .fotos img {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 225px;
+      display: block;
+      object-fit: contain;
+      scroll-snap-align: center;
+      background: #faf9fb;
+    }
+    .puntos {
+      position: absolute;
+      bottom: 10px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .punto { width: 6px; height: 6px; border-radius: 50%; background: rgba(55,42,60,.25); }
+    .punto.activo { width: 17px; border-radius: 10px; background: var(--purple); }
+    .info { display: flex; flex-direction: column; flex: 1; padding: 16px; }
+    .cat {
+      color: var(--purple);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.15px;
+      text-transform: uppercase;
+    }
+    .info h3 { margin: 7px 0 0; color: var(--ink); font-size: 16px; line-height: 1.35; }
+    .desc {
+      margin: 9px 0 15px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+      flex: 1;
+    }
+    .precio { margin: auto 0 13px; color: var(--purple-dark); font-size: 21px; font-weight: 850; letter-spacing: -.4px; }
+    .btn {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: #20b968;
+      color: #fff;
+      text-decoration: none;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 800;
+      transition: background .2s, transform .2s;
+    }
+    .btn:hover { background: #159b54; transform: translateY(-1px); }
+
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 38px;
+    }
+    .trust-item {
+      padding: 18px 12px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      text-align: center;
+    }
+    .trust-item strong { display: block; margin-bottom: 5px; font-size: 13px; }
+    .trust-item span { color: var(--muted); font-size: 11px; line-height: 1.4; }
+
+    footer {
+      margin-top: 42px;
+      padding: 30px 20px;
+      color: #eee5f0;
+      background: #211c25;
+      text-align: center;
+    }
+    .footer-brand { font-size: 21px; font-weight: 850; letter-spacing: 2px; }
+    footer p { margin: 8px 0 0; color: #c7b9ca; font-size: 12px; line-height: 1.7; }
+    .whatsapp-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 30;
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #20b968;
+      color: #fff;
+      text-decoration: none;
+      font-size: 25px;
+      box-shadow: 0 8px 22px rgba(0,0,0,.2);
+    }
+
+    @media (max-width: 620px) {
+      .header-inner { min-height: 70px; padding: 9px 16px; }
+      .brand img { width: 126px; max-height: 50px; }
+      .header-note { font-size: 11px; }
+      .header-note strong { font-size: 11px; }
+      main { padding: 16px 14px 42px; }
+      .hero { border-radius: 21px; padding: 28px 22px; }
+      .hero p { font-size: 14px; }
+      .section-heading { align-items: start; }
+      .product-count { padding-top: 5px; font-size: 11px; }
+      #grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+      .card { border-radius: 15px; }
+      .fotos img { height: 164px; }
+      .info { padding: 11px; }
+      .info h3 { font-size: 14px; }
+      .desc { font-size: 12px; margin: 7px 0 12px; }
+      .precio { font-size: 17px; }
+      .btn { min-height: 40px; font-size: 11px; padding: 8px 5px; }
+      .trust-strip { gap: 7px; margin-top: 25px; }
+      .trust-item { padding: 13px 7px; }
+      .trust-item strong { font-size: 11px; }
+      .trust-item span { font-size: 10px; }
+    }
+    @media (max-width: 360px) {
+      #grid { grid-template-columns: 1fr; }
+      .fotos img { height: 220px; }
+    }
   </style>
 </head>
+
 <body>
-  <header>
-    <img src="https://pubifefpctjgdobqbwnc.supabase.co/storage/v1/object/public/Productos/antemia_logo_sin_frase.png" alt="Antemia">
-    <p>Hogar, tecnología y regalos</p>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="Antemia, inicio">
+        <!-- Se conserva el enlace del logo original, sin redibujarlo ni modificarlo. -->
+        <img
+          src="https://pubifefpctjgdobqbwnc.supabase.co/storage/v1/object/public/Productos/antemia_logo_sin_frase.png"
+          alt="Antemia"
+        >
+      </a>
+      <div class="header-note">
+        <strong>Hogar · Tecnología · Regalos</strong>
+        Variedad para cada momento
+      </div>
+    </div>
   </header>
 
-  <div class="controles">
-    <input id="buscar" type="search" placeholder="Buscar productos...">
-    <div id="categorias"></div>
-  </div>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <span class="eyebrow">Bienvenido a Antemia</span>
+      <h1 id="hero-title">Todo lo que buscas, <span>en un solo lugar.</span></h1>
+      <p>Descubre productos para tu hogar, tecnología, juguetes, regalos y mucho más. Elige tus favoritos y haz tu pedido fácilmente por WhatsApp.</p>
+      <div class="hero-actions">
+        <a class="primary-link" href="#catalogo">Explorar productos</a>
+        <a class="secondary-link" id="hero-whatsapp" href="https://wa.me/573242152737" target="_blank" rel="noopener noreferrer">Hablar por WhatsApp</a>
+      </div>
+    </section>
 
-  <div id="msg">Cargando productos...</div>
-  <div id="grid"></div>
+    <section class="catalog-section" id="catalogo">
+      <div class="section-heading">
+        <div>
+          <h2>Encuentra tus favoritos</h2>
+          <p>Explora nuestro catálogo y descubre algo especial.</p>
+        </div>
+        <span class="product-count" id="contador"></span>
+      </div>
+
+      <div class="controls">
+        <label class="search-wrap">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="buscar" type="search" placeholder="Buscar productos..." autocomplete="off" aria-label="Buscar productos">
+        </label>
+        <div id="categorias" aria-label="Filtrar por categoría"></div>
+      </div>
+
+      <div id="msg" role="status" aria-live="polite">Cargando productos...</div>
+      <div id="grid"></div>
+    </section>
+
+    <section class="trust-strip" aria-label="Información de compra">
+      <div class="trust-item">
+        <strong>Compra fácil</strong>
+        <span>Haz tu pedido directamente por WhatsApp.</span>
+      </div>
+      <div class="trust-item">
+        <strong>Atención cercana</strong>
+        <span>Resolvemos tus dudas antes de comprar.</span>
+      </div>
+      <div class="trust-item">
+        <strong>Variedad</strong>
+        <span>Hogar, tecnología, regalos y mucho más.</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-brand">ANTEMIA</div>
+    <p>Hogar · Tecnología · Regalos · Y más<br>Gracias por elegir nuestra tienda.</p>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/573242152737" target="_blank" rel="noopener noreferrer" aria-label="Contactar a Antemia por WhatsApp">✆</a>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
+    // Se conservan las credenciales públicas y la conexión del proyecto Supabase original.
     const SUPABASE_URL = 'https://pubifefpctjgdobqbwnc.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_dR3BblrYKIcSYfNlCkMWFA_2t0tyo3l';
     const WHATSAPP = '573242152737';
-    const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+    const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
     let productos = [];
     let categoriaActiva = 'Todos';
 
-    function normalizar(t) {
-      return (t || '').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const $ = (id) => document.getElementById(id);
+
+    function normalizar(valor) {
+      return (valor || '')
+        .toString()
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function mostrarMensaje(texto) {
+      $('msg').textContent = texto;
+      $('msg').style.display = 'block';
     }
 
     function pintarCategorias() {
-      const cont = document.getElementById('categorias');
-      const cats = ['Todos', ...new Set(productos.map(p => p.Categoria).filter(Boolean))];
-      cont.innerHTML = '';
-      cats.forEach(c => {
-        const b = document.createElement('button');
-        b.className = 'chip' + (c === categoriaActiva ? ' activo' : '');
-        b.textContent = c;
-        b.onclick = () => { categoriaActiva = c; pintarCategorias(); pintarProductos(); };
-        cont.appendChild(b);
+      const contenedor = $('categorias');
+      const categorias = ['Todos', ...new Set(
+        productos.map(p => (p.Categoria || '').toString().trim()).filter(Boolean)
+      )];
+
+      contenedor.replaceChildren();
+
+      categorias.forEach(categoria => {
+        const boton = document.createElement('button');
+        boton.type = 'button';
+        boton.className = 'chip' + (categoria === categoriaActiva ? ' activo' : '');
+        boton.textContent = categoria;
+        boton.setAttribute('aria-pressed', String(categoria === categoriaActiva));
+        boton.addEventListener('click', () => {
+          categoriaActiva = categoria;
+          pintarCategorias();
+          pintarProductos();
+        });
+        contenedor.appendChild(boton);
       });
+    }
+
+    function crearGaleria(fotos, nombre) {
+      const galeria = document.createElement('div');
+      galeria.className = 'galeria';
+
+      const carrusel = document.createElement('div');
+      carrusel.className = 'fotos';
+
+      fotos.forEach((url, indice) => {
+        const imagen = document.createElement('img');
+        imagen.src = url;
+        imagen.alt = nombre + (fotos.length > 1 ? ' - foto ' + (indice + 1) : '');
+        imagen.loading = 'lazy';
+        imagen.onerror = () => {
+          imagen.style.display = 'none';
+        };
+        carrusel.appendChild(imagen);
+      });
+
+      galeria.appendChild(carrusel);
+
+      if (fotos.length > 1) {
+        const puntos = document.createElement('div');
+        puntos.className = 'puntos';
+        const indicadores = fotos.map((_, indice) => {
+          const punto = document.createElement('span');
+          punto.className = 'punto' + (indice === 0 ? ' activo' : '');
+          puntos.appendChild(punto);
+          return punto;
+        });
+
+        carrusel.addEventListener('scroll', () => {
+          const ancho = carrusel.clientWidth || 1;
+          const indiceActual = Math.max(0, Math.min(indicadores.length - 1, Math.round(carrusel.scrollLeft / ancho)));
+          indicadores.forEach((punto, indice) => {
+            punto.classList.toggle('activo', indice === indiceActual);
+          });
+        }, { passive: true });
+
+        galeria.appendChild(puntos);
+      }
+
+      return galeria;
+    }
+
+    function crearTarjeta(producto) {
+      const tarjeta = document.createElement('article');
+      tarjeta.className = 'card';
+
+      const nombre = (producto.Nombre || 'Producto').toString();
+      const categoria = (producto.Categoria || '').toString();
+      const descripcion = (producto.Descripcion || '').toString();
+      const fotos = [producto.Foto, producto.Foto2, producto.Foto3]
+        .filter(url => typeof url === 'string' && url.trim() !== '');
+
+      if (fotos.length) {
+        tarjeta.appendChild(crearGaleria(fotos, nombre));
+      } else {
+        const espacioFoto = document.createElement('div');
+        espacioFoto.className = 'galeria';
+        espacioFoto.style.height = '180px';
+        espacioFoto.style.display = 'grid';
+        espacioFoto.style.placeItems = 'center';
+        espacioFoto.style.color = '#938a98';
+        espacioFoto.textContent = 'Imagen no disponible';
+        tarjeta.appendChild(espacioFoto);
+      }
+
+      const info = document.createElement('div');
+      info.className = 'info';
+
+      const categoriaEl = document.createElement('div');
+      categoriaEl.className = 'cat';
+      categoriaEl.textContent = categoria;
+
+      const nombreEl = document.createElement('h3');
+      nombreEl.textContent = nombre;
+
+      const descripcionEl = document.createElement('p');
+      descripcionEl.className = 'desc';
+      descripcionEl.textContent = descripcion;
+
+      const precioEl = document.createElement('div');
+      precioEl.className = 'precio';
+      const precio = Number(producto.Precio);
+      precioEl.textContent = Number.isFinite(precio)
+        ? '$' + precio.toLocaleString('es-CO')
+        : 'Consultar precio';
+
+      const boton = document.createElement('a');
+      boton.className = 'btn';
+      boton.target = '_blank';
+      boton.rel = 'noopener noreferrer';
+      const mensaje = encodeURIComponent('Hola Antemia, me interesa: ' + nombre + '. ¿Está disponible?');
+      boton.href = 'https://wa.me/' + WHATSAPP + '?text=' + mensaje;
+      boton.textContent = 'Pedir por WhatsApp';
+
+      info.append(categoriaEl, nombreEl, descripcionEl, precioEl, boton);
+      tarjeta.appendChild(info);
+      return tarjeta;
     }
 
     function pintarProductos() {
-      const q = normalizar(document.getElementById('buscar').value);
-      const grid = document.getElementById('grid');
-      const msg = document.getElementById('msg');
-      grid.innerHTML = '';
+      const consulta = normalizar($('buscar').value);
+      const grid = $('grid');
+      grid.replaceChildren();
 
-      const lista = productos.filter(p => {
-        const okCat = categoriaActiva === 'Todos' || p.Categoria === categoriaActiva;
-        const texto = normalizar(p.Nombre + ' ' + (p.Descripcion || '') + ' ' + (p.Categoria || ''));
-        return okCat && texto.includes(q);
+      const lista = productos.filter(producto => {
+        const coincideCategoria = categoriaActiva === 'Todos' || producto.Categoria === categoriaActiva;
+        const texto = normalizar(
+          (producto.Nombre || '') + ' ' +
+          (producto.Descripcion || '') + ' ' +
+          (producto.Categoria || '')
+        );
+        return coincideCategoria && texto.includes(consulta);
       });
 
-      if (!lista.length) { msg.style.display = 'block'; msg.textContent = 'No encontramos productos con esa búsqueda.'; return; }
-      msg.style.display = 'none';
+      $('contador').textContent = lista.length + (lista.length === 1 ? ' producto' : ' productos');
 
-      lista.forEach(p => {
-        const fotos = [p.Foto, p.Foto2, p.Foto3].filter(Boolean);
-        const imgs = fotos.map(f => `<img src="${f}" alt="${p.Nombre}">`).join('');
-        const puntos = fotos.length > 1
-          ? `<div class="puntos">${fotos.map((_, i) => `<span class="punto${i === 0 ? ' activo' : ''}"></span>`).join('')}</div>`
-          : '';
-        const texto = encodeURIComponent('Hola Antemia, me interesa: ' + p.Nombre + '. ¿Está disponible?');
+      if (!lista.length) {
+        mostrarMensaje('No encontramos productos con esa búsqueda. Prueba con otro nombre o categoría.');
+        return;
+      }
 
-        const card = document.createElement('div');
-        card.className = 'card';
-        card.innerHTML = `
-          <div class="galeria">
-            <div class="fotos">${imgs}</div>
-            ${puntos}
-          </div>
-          <div class="info">
-            <div class="cat">${p.Categoria || ''}</div>
-            <h3>${p.Nombre}</h3>
-            <div class="desc">${p.Descripcion || ''}</div>
-            <div class="precio">$${Number(p.Precio).toLocaleString('es-CO')}</div>
-            <a class="btn" target="_blank" href="https://wa.me/${WHATSAPP}?text=${texto}">Pedir por WhatsApp</a>
-          </div>`;
+      $('msg').style.display = 'none';
+      lista.forEach(producto => grid.appendChild(crearTarjeta(producto)));
+    }
 
-        const contFotos = card.querySelector('.fotos');
-        const dots = card.querySelectorAll('.punto');
-        if (dots.length) {
-          contFotos.addEventListener('scroll', () => {
-            const i = Math.round(contFotos.scrollLeft / contFotos.clientWidth);
-            dots.forEach((d, n) => d.classList.toggle('activo', n === i));
-          });
+    async function cargarProductos() {
+      mostrarMensaje('Cargando productos...');
+
+      try {
+        const { data, error } = await db
+          .from('productos')
+          .select('*')
+          .eq('Disponible', true);
+
+        if (error) {
+          console.error('Error al cargar productos:', error);
+          mostrarMensaje('No pudimos cargar los productos en este momento. Intenta nuevamente más tarde.');
+          return;
         }
-        grid.appendChild(card);
-      });
+
+        if (!data || data.length === 0) {
+          productos = [];
+          $('contador').textContent = '0 productos';
+          mostrarMensaje('Aún no hay productos disponibles.');
+          return;
+        }
+
+        productos = data;
+        pintarCategorias();
+        pintarProductos();
+      } catch (error) {
+        console.error('Error inesperado:', error);
+        mostrarMensaje('Ocurrió un problema al conectar con el catálogo. Intenta nuevamente más tarde.');
+      }
     }
 
-    async function cargar() {
-      const { data, error } = await db
-        .from('productos')
-        .select('*')
-        .eq('Disponible', true);
-
-      const msg = document.getElementById('msg');
-      if (error) { msg.textContent = 'Error: ' + error.message; return; }
-      if (!data.length) { msg.textContent = 'Aún no hay productos.'; return; }
-
-      productos = data;
-      pintarCategorias();
-      pintarProductos();
-      document.getElementById('buscar').addEventListener('input', pintarProductos);
-    }
-    cargar();
+    $('buscar').addEventListener('input', pintarProductos);
+    cargarProductos();
   </script>
 </body>
 </html>
