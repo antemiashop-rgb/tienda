@@ -386,6 +386,178 @@
       box-shadow: 0 8px 22px rgba(0,0,0,.2);
     }
 
+
+    /* Carrusel de ofertas destacadas */
+    .offers-section {
+      display: none;
+      margin: 26px 0 8px;
+      padding: 22px;
+      overflow: hidden;
+      border: 1px solid #f0e2ef;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 92% 0%, rgba(215,122,181,.16), transparent 34%),
+        linear-gradient(135deg, #fff 0%, #fcf7fd 100%);
+      box-shadow: 0 10px 28px rgba(75, 38, 78, .055);
+    }
+    .offers-section.visible { display: block; }
+    .offers-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .offers-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 6px;
+      color: #bd2868;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+    }
+    .offers-top h2 {
+      margin: 0;
+      color: var(--ink);
+      font-size: clamp(21px, 3vw, 28px);
+      letter-spacing: -.7px;
+    }
+    .offers-top p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .offers-controls { display: flex; gap: 7px; flex: 0 0 auto; }
+    .offers-arrow {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #ead9ef;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--purple-dark);
+      cursor: pointer;
+      font-size: 20px;
+      transition: .18s ease;
+    }
+    .offers-arrow:hover { background: #f8eef9; border-color: #d8b8df; }
+    .offers-track {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      grid-auto-columns: calc((100% - 28px) / 3);
+      gap: 14px;
+      overflow-x: auto;
+      padding: 2px 2px 10px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: thin;
+      scrollbar-color: #ddc6e1 transparent;
+      overscroll-behavior-x: contain;
+    }
+    .offer-card {
+      min-width: 0;
+      display: grid;
+      grid-template-columns: minmax(100px, 42%) minmax(0, 1fr);
+      gap: 13px;
+      align-items: center;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: #fff;
+      scroll-snap-align: start;
+    }
+    .offer-image-wrap {
+      position: relative;
+      min-width: 0;
+      height: 148px;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #faf7fb;
+    }
+    .offer-image {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+    .offer-discount {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 5px 7px;
+      border-radius: 7px;
+      background: #bd2868;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 900;
+    }
+    .offer-details { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+    .offer-label {
+      margin-bottom: 6px;
+      color: #bd2868;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .offer-name {
+      display: -webkit-box;
+      overflow: hidden;
+      margin: 0 0 7px;
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.35;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+    .offer-prices { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px; margin-bottom: 10px; }
+    .offer-old-price { color: #99919d; font-size: 11px; text-decoration: line-through; }
+    .offer-new-price { color: #bd2868; font-size: 20px; font-weight: 900; letter-spacing: -.4px; }
+    .offer-buy {
+      display: inline-flex;
+      min-height: 35px;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 11px;
+      border-radius: 9px;
+      background: #20b968;
+      color: #fff;
+      text-decoration: none;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 850;
+    }
+    .offers-all {
+      margin-top: 10px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--purple-dark);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    @media (max-width: 760px) {
+      .offers-section { margin: 18px 0 4px; padding: 17px 14px; border-radius: 19px; }
+      .offers-track { grid-auto-columns: minmax(0, 1fr); grid-auto-columns: 88%; gap: 10px; }
+      .offer-card { grid-template-columns: 38% minmax(0, 1fr); gap: 10px; padding: 9px; }
+      .offer-image-wrap { height: 132px; }
+      .offer-name { font-size: 13px; }
+      .offer-new-price { font-size: 18px; }
+      .offer-buy { min-height: 33px; padding: 7px 9px; }
+    }
+    @media (max-width: 380px) {
+      .offers-top p { max-width: 190px; line-height: 1.4; }
+      .offers-controls { gap: 4px; }
+      .offers-arrow { width: 33px; height: 33px; }
+      .offer-card { grid-template-columns: 35% minmax(0, 1fr); }
+      .offer-image-wrap { height: 118px; }
+    }
+
     @media (max-width: 620px) {
       .header-inner { min-height: 70px; padding: 9px 16px; }
       .brand img { width: 190px; max-height: 70px; }
@@ -442,6 +614,23 @@
         <a class="primary-link" href="#catalogo">Explorar productos</a>
         <a class="secondary-link" id="hero-whatsapp" href="https://wa.me/573242152737" target="_blank" rel="noopener noreferrer">Hablar por WhatsApp</a>
       </div>
+    </section>
+
+
+    <section class="offers-section" id="ofertas-destacadas" aria-label="Ofertas destacadas">
+      <div class="offers-top">
+        <div>
+          <span class="offers-kicker">🔥 Promociones especiales</span>
+          <h2>Ofertas destacadas</h2>
+          <p>Precios especiales por tiempo limitado.</p>
+        </div>
+        <div class="offers-controls" aria-label="Controles del carrusel de ofertas">
+          <button class="offers-arrow" id="ofertas-anterior" type="button" aria-label="Ver ofertas anteriores">‹</button>
+          <button class="offers-arrow" id="ofertas-siguiente" type="button" aria-label="Ver más ofertas">›</button>
+        </div>
+      </div>
+      <div class="offers-track" id="ofertas-carrusel"></div>
+      <button class="offers-all" id="ver-todas-ofertas" type="button">Ver todas las ofertas →</button>
     </section>
 
     <section class="catalog-section" id="catalogo">
@@ -515,6 +704,117 @@
       $('msg').style.display = 'block';
     }
 
+
+    function esOfertaValida(producto) {
+      const precio = Number(producto.Precio);
+      const precioOferta = Number(producto.PrecioOferta);
+      return producto.EnOferta === true && Number.isFinite(precio) &&
+        Number.isFinite(precioOferta) && precio > 0 && precioOferta > 0 &&
+        precioOferta < precio;
+    }
+
+    function pintarOfertasDestacadas() {
+      const seccion = $('ofertas-destacadas');
+      const carrusel = $('ofertas-carrusel');
+      const ofertas = productos.filter(esOfertaValida);
+
+      carrusel.replaceChildren();
+      if (!ofertas.length) {
+        seccion.classList.remove('visible');
+        return;
+      }
+
+      ofertas.forEach(producto => {
+        const tarjeta = document.createElement('article');
+        tarjeta.className = 'offer-card';
+
+        const imagenWrap = document.createElement('div');
+        imagenWrap.className = 'offer-image-wrap';
+        const foto = [producto.Foto, producto.Foto2, producto.Foto3]
+          .find(url => typeof url === 'string' && url.trim() !== '');
+        if (foto) {
+          const imagen = document.createElement('img');
+          imagen.className = 'offer-image';
+          imagen.src = foto;
+          imagen.alt = (producto.Nombre || 'Producto en oferta').toString();
+          imagen.loading = 'lazy';
+          imagen.onerror = () => {
+            imagen.style.display = 'none';
+            imagenWrap.textContent = 'Imagen no disponible';
+            imagenWrap.style.display = 'grid';
+            imagenWrap.style.placeItems = 'center';
+            imagenWrap.style.color = '#938a98';
+            imagenWrap.style.fontSize = '11px';
+          };
+          imagenWrap.appendChild(imagen);
+        } else {
+          imagenWrap.textContent = 'Imagen no disponible';
+          imagenWrap.style.display = 'grid';
+          imagenWrap.style.placeItems = 'center';
+          imagenWrap.style.color = '#938a98';
+          imagenWrap.style.fontSize = '11px';
+        }
+
+        const descuento = Math.round((1 - Number(producto.PrecioOferta) / Number(producto.Precio)) * 100);
+        const etiqueta = document.createElement('span');
+        etiqueta.className = 'offer-discount';
+        etiqueta.textContent = '-' + descuento + '%';
+        imagenWrap.appendChild(etiqueta);
+
+        const detalles = document.createElement('div');
+        detalles.className = 'offer-details';
+
+        const label = document.createElement('span');
+        label.className = 'offer-label';
+        label.textContent = 'Oferta especial';
+
+        const nombre = document.createElement('h3');
+        nombre.className = 'offer-name';
+        nombre.textContent = (producto.Nombre || 'Producto').toString();
+
+        const precios = document.createElement('div');
+        precios.className = 'offer-prices';
+        const anterior = document.createElement('span');
+        anterior.className = 'offer-old-price';
+        anterior.textContent = '$' + Number(producto.Precio).toLocaleString('es-CO');
+        const actual = document.createElement('strong');
+        actual.className = 'offer-new-price';
+        actual.textContent = '$' + Number(producto.PrecioOferta).toLocaleString('es-CO');
+        precios.append(anterior, actual);
+
+        const comprar = document.createElement('a');
+        comprar.className = 'offer-buy';
+        comprar.target = '_blank';
+        comprar.rel = 'noopener noreferrer';
+        const nombreProducto = (producto.Nombre || 'Producto').toString();
+        comprar.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(
+          'Hola Antemia, me interesa esta oferta: ' + nombreProducto +
+          ' por $' + Number(producto.PrecioOferta).toLocaleString('es-CO') +
+          '. ¿Está disponible?'
+        );
+        comprar.textContent = 'Pedir por WhatsApp';
+
+        detalles.append(label, nombre, precios, comprar);
+        tarjeta.append(imagenWrap, detalles);
+        carrusel.appendChild(tarjeta);
+      });
+
+      seccion.classList.add('visible');
+    }
+
+    $('ofertas-anterior').addEventListener('click', () => {
+      $('ofertas-carrusel').scrollBy({ left: -$('ofertas-carrusel').clientWidth * 0.85, behavior: 'smooth' });
+    });
+    $('ofertas-siguiente').addEventListener('click', () => {
+      $('ofertas-carrusel').scrollBy({ left: $('ofertas-carrusel').clientWidth * 0.85, behavior: 'smooth' });
+    });
+    $('ver-todas-ofertas').addEventListener('click', () => {
+      categoriaActiva = 'Ofertas';
+      pintarCategorias();
+      pintarProductos();
+      $('catalogo').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
     function pintarCategorias() {
       const contenedor = $('categorias');
       const categoriasUnicas = new Map();
@@ -525,12 +825,7 @@
       });
       // La opción Ofertas solo aparece si existe al menos un producto
       // marcado con EnOferta=true y con PrecioOferta menor que Precio.
-      const hayOfertas = productos.some(p => {
-        const precio = Number(p.Precio);
-        const precioOferta = Number(p.PrecioOferta);
-        return p.EnOferta === true && Number.isFinite(precio) &&
-          Number.isFinite(precioOferta) && precioOferta > 0 && precioOferta < precio;
-      });
+      const hayOfertas = productos.some(esOfertaValida);
 
       if (!hayOfertas && categoriaActiva === 'Ofertas') categoriaActiva = 'Todos';
 
@@ -742,6 +1037,7 @@
         }
 
         productos = data;
+        pintarOfertasDestacadas();
         pintarCategorias();
         pintarProductos();
       } catch (error) {
