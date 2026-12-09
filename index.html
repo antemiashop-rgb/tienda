@@ -6,7 +6,6 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Antemia: hogar, tecnología, regalos y más. Encuentra tus productos favoritos y pide por WhatsApp.">
   <title>Antemia | Hogar, tecnología, regalos y más</title>
-
   <style>
     :root {
       --ink: #211c25;
@@ -20,7 +19,6 @@
       --shadow: 0 12px 34px rgba(43, 26, 48, .07);
       --radius: 20px;
     }
-
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
@@ -32,7 +30,6 @@
     }
     button, input { font: inherit; }
     button, a { -webkit-tap-highlight-color: transparent; }
-
     .site-header {
       background: rgba(255,255,255,.94);
       border-bottom: 1px solid var(--line);
@@ -70,7 +67,6 @@
       font-size: 13px;
       margin-bottom: 3px;
     }
-
     main { max-width: 1180px; margin: auto; padding: 28px 22px 60px; }
     .hero {
       position: relative;
@@ -138,7 +134,6 @@
     }
     .secondary-link { color: var(--purple-dark); background: #fff; border: 1px solid var(--line); }
     .primary-link:hover, .secondary-link:hover { transform: translateY(-2px); }
-
     .catalog-section { padding-top: 38px; }
     .section-heading {
       display: flex;
@@ -150,7 +145,6 @@
     .section-heading h2 { margin: 0; font-size: clamp(23px, 3vw, 30px); letter-spacing: -.7px; }
     .section-heading p { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
     .product-count { color: var(--muted); font-size: 13px; white-space: nowrap; }
-
     .controls {
       background: #fff;
       border: 1px solid var(--line);
@@ -208,7 +202,6 @@
       background: linear-gradient(100deg, var(--purple-dark), var(--purple), var(--pink));
       box-shadow: 0 5px 12px rgba(141,66,155,.18);
     }
-
     #msg {
       display: none;
       margin: 20px 0 0;
@@ -255,6 +248,7 @@
       object-fit: contain;
       scroll-snap-align: center;
       background: #faf9fb;
+      cursor: zoom-in;
     }
     .puntos {
       position: absolute;
@@ -343,7 +337,6 @@
       transition: background .2s, transform .2s;
     }
     .btn:hover { background: #159b54; transform: translateY(-1px); }
-
     .trust-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -359,7 +352,6 @@
     }
     .trust-item strong { display: block; margin-bottom: 5px; font-size: 13px; }
     .trust-item span { color: var(--muted); font-size: 11px; line-height: 1.4; }
-
     footer {
       margin-top: 42px;
       padding: 30px 20px;
@@ -385,8 +377,6 @@
       font-size: 25px;
       box-shadow: 0 8px 22px rgba(0,0,0,.2);
     }
-
-
     /* Carrusel de ofertas destacadas */
     .offers-section {
       display: none;
@@ -483,6 +473,7 @@
       height: 100%;
       display: block;
       object-fit: contain;
+      cursor: zoom-in;
     }
     .offer-discount {
       position: absolute;
@@ -541,6 +532,39 @@
       font-size: 12px;
       font-weight: 800;
     }
+    /* Visor ampliado de fotografías */
+    .zoom-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      padding: 20px;
+      background: rgba(15, 12, 18, .94);
+      align-items: center;
+      justify-content: center;
+    }
+    .zoom-modal.abierto { display: flex; }
+    .zoom-modal img {
+      max-width: 95%;
+      max-height: 88vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+    .zoom-cerrar {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 50%;
+      background: rgba(255,255,255,.12);
+      color: white;
+      font-size: 28px;
+      cursor: pointer;
+    }
     @media (max-width: 760px) {
       .offers-section { margin: 18px 0 4px; padding: 17px 14px; border-radius: 19px; }
       .offers-track { grid-auto-columns: minmax(0, 1fr); grid-auto-columns: 88%; gap: 10px; }
@@ -557,7 +581,6 @@
       .offer-card { grid-template-columns: 35% minmax(0, 1fr); }
       .offer-image-wrap { height: 118px; }
     }
-
     @media (max-width: 620px) {
       .header-inner { min-height: 70px; padding: 9px 16px; }
       .brand img { width: 190px; max-height: 70px; }
@@ -587,7 +610,6 @@
     }
   </style>
 </head>
-
 <body>
   <header class="site-header">
     <div class="header-inner">
@@ -604,7 +626,6 @@
       </div>
     </div>
   </header>
-
   <main>
     <section class="hero" aria-labelledby="hero-title">
       <span class="eyebrow">Bienvenido a Antemia</span>
@@ -615,8 +636,6 @@
         <a class="secondary-link" id="hero-whatsapp" href="https://wa.me/573242152737" target="_blank" rel="noopener noreferrer">Hablar por WhatsApp</a>
       </div>
     </section>
-
-
     <section class="offers-section" id="ofertas-destacadas" aria-label="Ofertas destacadas">
       <div class="offers-top">
         <div>
@@ -632,7 +651,6 @@
       <div class="offers-track" id="ofertas-carrusel"></div>
       <button class="offers-all" id="ver-todas-ofertas" type="button">Ver todas las ofertas →</button>
     </section>
-
     <section class="catalog-section" id="catalogo">
       <div class="section-heading">
         <div>
@@ -641,7 +659,6 @@
         </div>
         <span class="product-count" id="contador"></span>
       </div>
-
       <div class="controls">
         <label class="search-wrap">
           <span class="search-icon" aria-hidden="true">⌕</span>
@@ -650,11 +667,9 @@
         <div id="categorias" aria-label="Filtrar por categoría"></div>
       </div>
       <p class="availability-note">La disponibilidad puede variar. Confirma existencias con Antemia antes de realizar tu pedido.</p>
-
       <div id="msg" role="status" aria-live="polite">Cargando productos...</div>
       <div id="grid"></div>
     </section>
-
     <section class="trust-strip" aria-label="Información de compra">
       <div class="trust-item">
         <strong>Compra fácil</strong>
@@ -670,13 +685,19 @@
       </div>
     </section>
   </main>
-
   <footer>
     <div class="footer-brand">ANTEMIA</div>
     <p>Hogar · Tecnología · Regalos · Y más<br>Gracias por elegir nuestra tienda.</p>
   </footer>
-
   <a class="whatsapp-float" href="https://wa.me/573242152737" target="_blank" rel="noopener noreferrer" aria-label="Contactar a Antemia por WhatsApp">✆</a>
+
+  <!-- Visor de fotografías ampliadas -->
+  <div class="zoom-modal" id="zoom-modal" role="dialog" aria-modal="true"
+       aria-hidden="true" aria-label="Fotografía ampliada">
+    <button class="zoom-cerrar" id="zoom-cerrar" type="button"
+            aria-label="Cerrar imagen">×</button>
+    <img id="zoom-imagen" src="" alt="">
+  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
@@ -684,12 +705,45 @@
     const SUPABASE_URL = 'https://pubifefpctjgdobqbwnc.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_dR3BblrYKIcSYfNlCkMWFA_2t0tyo3l';
     const WHATSAPP = '573242152737';
-
     const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
     let productos = [];
     let categoriaActiva = 'Todos';
-
     const $ = (id) => document.getElementById(id);
+
+    // Visor ampliado: funciona con las fotos del catálogo y del carrusel de ofertas.
+    function abrirImagen(url, nombre) {
+      const modal = $('zoom-modal');
+      const imagen = $('zoom-imagen');
+      imagen.src = url;
+      imagen.alt = nombre || 'Producto Antemia';
+      modal.classList.add('abierto');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      $('zoom-cerrar').focus();
+    }
+    function cerrarImagen() {
+      const modal = $('zoom-modal');
+      modal.classList.remove('abierto');
+      modal.setAttribute('aria-hidden', 'true');
+      $('zoom-imagen').src = '';
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('click', function(event) {
+      const imagen = event.target.closest('.fotos img, .offer-image');
+      if (imagen && imagen.src && imagen.style.display !== 'none') {
+        event.preventDefault();
+        abrirImagen(imagen.src, imagen.alt);
+      }
+    });
+    $('zoom-cerrar').addEventListener('click', cerrarImagen);
+    $('zoom-modal').addEventListener('click', function(event) {
+      if (event.target === this) cerrarImagen();
+    });
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape' && $('zoom-modal').classList.contains('abierto')) {
+        cerrarImagen();
+      }
+    });
 
     function normalizar(valor) {
       return (valor || '')
@@ -698,13 +752,10 @@
         .normalize('NFD')
         .replace(/[\u0300-\u036f]/g, '');
     }
-
     function mostrarMensaje(texto) {
       $('msg').textContent = texto;
       $('msg').style.display = 'block';
     }
-
-
     function esOfertaValida(producto) {
       const precio = Number(producto.Precio);
       const precioOferta = Number(producto.PrecioOferta);
@@ -712,22 +763,18 @@
         Number.isFinite(precioOferta) && precio > 0 && precioOferta > 0 &&
         precioOferta < precio;
     }
-
     function pintarOfertasDestacadas() {
       const seccion = $('ofertas-destacadas');
       const carrusel = $('ofertas-carrusel');
       const ofertas = productos.filter(esOfertaValida);
-
       carrusel.replaceChildren();
       if (!ofertas.length) {
         seccion.classList.remove('visible');
         return;
       }
-
       ofertas.forEach(producto => {
         const tarjeta = document.createElement('article');
         tarjeta.className = 'offer-card';
-
         const imagenWrap = document.createElement('div');
         imagenWrap.className = 'offer-image-wrap';
         const foto = [producto.Foto, producto.Foto2, producto.Foto3]
@@ -754,24 +801,19 @@
           imagenWrap.style.color = '#938a98';
           imagenWrap.style.fontSize = '11px';
         }
-
         const descuento = Math.round((1 - Number(producto.PrecioOferta) / Number(producto.Precio)) * 100);
         const etiqueta = document.createElement('span');
         etiqueta.className = 'offer-discount';
         etiqueta.textContent = '-' + descuento + '%';
         imagenWrap.appendChild(etiqueta);
-
         const detalles = document.createElement('div');
         detalles.className = 'offer-details';
-
         const label = document.createElement('span');
         label.className = 'offer-label';
         label.textContent = 'Oferta especial';
-
         const nombre = document.createElement('h3');
         nombre.className = 'offer-name';
         nombre.textContent = (producto.Nombre || 'Producto').toString();
-
         const precios = document.createElement('div');
         precios.className = 'offer-prices';
         const anterior = document.createElement('span');
@@ -781,7 +823,6 @@
         actual.className = 'offer-new-price';
         actual.textContent = '$' + Number(producto.PrecioOferta).toLocaleString('es-CO');
         precios.append(anterior, actual);
-
         const comprar = document.createElement('a');
         comprar.className = 'offer-buy';
         comprar.target = '_blank';
@@ -793,15 +834,12 @@
           '. ¿Está disponible?'
         );
         comprar.textContent = 'Pedir por WhatsApp';
-
         detalles.append(label, nombre, precios, comprar);
         tarjeta.append(imagenWrap, detalles);
         carrusel.appendChild(tarjeta);
       });
-
       seccion.classList.add('visible');
     }
-
     $('ofertas-anterior').addEventListener('click', () => {
       $('ofertas-carrusel').scrollBy({ left: -$('ofertas-carrusel').clientWidth * 0.85, behavior: 'smooth' });
     });
@@ -815,33 +853,48 @@
       $('catalogo').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
+    // Categorías únicas y ordenadas alfabéticamente.
+    // La comparación ignora mayúsculas y tildes para evitar duplicados.
     function pintarCategorias() {
       const contenedor = $('categorias');
       const categoriasUnicas = new Map();
-      productos.forEach(p => {
-        const nombre = (p.Categoria || '').toString().trim();
+
+      productos.forEach(producto => {
+        const nombre = (producto.Categoria || '').toString().trim();
         const clave = normalizar(nombre);
-        if (nombre && !categoriasUnicas.has(clave)) categoriasUnicas.set(clave, nombre);
+
+        if (nombre && clave && clave !== 'ofertas' && !categoriasUnicas.has(clave)) {
+          categoriasUnicas.set(clave, nombre);
+        }
       });
-      // La opción Ofertas solo aparece si existe al menos un producto
-      // marcado con EnOferta=true y con PrecioOferta menor que Precio.
+
       const hayOfertas = productos.some(esOfertaValida);
+      if (!hayOfertas && categoriaActiva === 'Ofertas') {
+        categoriaActiva = 'Todos';
+      }
 
-      if (!hayOfertas && categoriaActiva === 'Ofertas') categoriaActiva = 'Todos';
+      const categoriasOrdenadas = [...categoriasUnicas.values()].sort((a, b) =>
+        a.localeCompare(b, 'es', { sensitivity: 'base' })
+      );
 
-      // Evita duplicar la categoría especial Ofertas.
-      const categoriasNormales = [...categoriasUnicas.values()]
-        .filter(nombre => normalizar(nombre) !== 'ofertas');
-      const categorias = ['Todos', ...(hayOfertas ? ['Ofertas'] : []), ...categoriasNormales];
+      const categorias = [
+        'Todos',
+        ...(hayOfertas ? ['Ofertas'] : []),
+        ...categoriasOrdenadas
+      ];
 
       contenedor.replaceChildren();
 
       categorias.forEach(categoria => {
         const boton = document.createElement('button');
         boton.type = 'button';
-        boton.className = 'chip' + (normalizar(categoria) === normalizar(categoriaActiva) ? ' activo' : '');
+        boton.className = 'chip' +
+          (normalizar(categoria) === normalizar(categoriaActiva) ? ' activo' : '');
         boton.textContent = categoria;
-        boton.setAttribute('aria-pressed', String(categoria === categoriaActiva));
+        boton.setAttribute(
+          'aria-pressed',
+          String(normalizar(categoria) === normalizar(categoriaActiva))
+        );
         boton.addEventListener('click', () => {
           categoriaActiva = categoria;
           pintarCategorias();
@@ -854,10 +907,8 @@
     function crearGaleria(fotos, nombre) {
       const galeria = document.createElement('div');
       galeria.className = 'galeria';
-
       const carrusel = document.createElement('div');
       carrusel.className = 'fotos';
-
       fotos.forEach((url, indice) => {
         const imagen = document.createElement('img');
         imagen.src = url;
@@ -868,9 +919,7 @@
         };
         carrusel.appendChild(imagen);
       });
-
       galeria.appendChild(carrusel);
-
       if (fotos.length > 1) {
         const puntos = document.createElement('div');
         puntos.className = 'puntos';
@@ -880,7 +929,6 @@
           puntos.appendChild(punto);
           return punto;
         });
-
         carrusel.addEventListener('scroll', () => {
           const ancho = carrusel.clientWidth || 1;
           const indiceActual = Math.max(0, Math.min(indicadores.length - 1, Math.round(carrusel.scrollLeft / ancho)));
@@ -888,23 +936,18 @@
             punto.classList.toggle('activo', indice === indiceActual);
           });
         }, { passive: true });
-
         galeria.appendChild(puntos);
       }
-
       return galeria;
     }
-
     function crearTarjeta(producto) {
       const tarjeta = document.createElement('article');
       tarjeta.className = 'card';
-
       const nombre = (producto.Nombre || 'Producto').toString();
       const categoria = (producto.Categoria || '').toString();
       const descripcion = (producto.Descripcion || '').toString();
       const fotos = [producto.Foto, producto.Foto2, producto.Foto3]
         .filter(url => typeof url === 'string' && url.trim() !== '');
-
       if (fotos.length) {
         tarjeta.appendChild(crearGaleria(fotos, nombre));
       } else {
@@ -917,39 +960,31 @@
         espacioFoto.textContent = 'Imagen no disponible';
         tarjeta.appendChild(espacioFoto);
       }
-
       const info = document.createElement('div');
       info.className = 'info';
-
       const categoriaEl = document.createElement('div');
       categoriaEl.className = 'cat';
       categoriaEl.textContent = categoria;
-
       const nombreEl = document.createElement('h3');
       nombreEl.textContent = nombre;
-
       const descripcionEl = document.createElement('p');
       descripcionEl.className = 'desc';
       descripcionEl.textContent = descripcion;
-
       const disponibilidadEl = document.createElement('div');
       disponibilidadEl.className = 'availability';
       disponibilidadEl.textContent = 'Consulta disponibilidad antes de comprar';
-
       const precio = Number(producto.Precio);
       // Para activar ofertas, la tabla productos debe incluir EnOferta (boolean)
       // y PrecioOferta (número). Si no existen, se muestra el precio normal.
       const precioOferta = Number(producto.PrecioOferta);
       const tieneOferta = producto.EnOferta === true && Number.isFinite(precio) &&
         Number.isFinite(precioOferta) && precioOferta > 0 && precioOferta < precio;
-
       let etiquetaOferta = null;
       if (tieneOferta) {
         etiquetaOferta = document.createElement('div');
         etiquetaOferta.className = 'offer-tag';
         etiquetaOferta.textContent = '🔥 OFERTA';
       }
-
       const precioFila = document.createElement('div');
       precioFila.className = 'price-row';
       if (tieneOferta) {
@@ -968,7 +1003,6 @@
           : 'Consultar precio';
         precioFila.appendChild(precioEl);
       }
-
       const boton = document.createElement('a');
       boton.className = 'btn';
       boton.target = '_blank';
@@ -976,19 +1010,16 @@
       const mensaje = encodeURIComponent('Hola Antemia, me interesa: ' + nombre + (tieneOferta ? '. Vi que está en oferta por $' + precioOferta.toLocaleString('es-CO') : '') + '. ¿Está disponible?');
       boton.href = 'https://wa.me/' + WHATSAPP + '?text=' + mensaje;
       boton.textContent = 'Pedir por WhatsApp';
-
       info.append(categoriaEl, nombreEl, descripcionEl, disponibilidadEl);
       if (etiquetaOferta) info.appendChild(etiquetaOferta);
       info.append(precioFila, boton);
       tarjeta.appendChild(info);
       return tarjeta;
     }
-
     function pintarProductos() {
       const consulta = normalizar($('buscar').value);
       const grid = $('grid');
       grid.replaceChildren();
-
       const lista = productos.filter(producto => {
         const precioNormal = Number(producto.Precio);
         const precioPromo = Number(producto.PrecioOferta);
@@ -1002,40 +1033,34 @@
         );
         return coincideCategoria && texto.includes(consulta);
       });
-
       $('contador').textContent = lista.length + (lista.length === 1 ? ' producto' : ' productos');
-
       if (!lista.length) {
         mostrarMensaje('No encontramos productos con esa búsqueda. Prueba con otro nombre o categoría.');
         return;
       }
-
       $('msg').style.display = 'none';
       lista.forEach(producto => grid.appendChild(crearTarjeta(producto)));
     }
-
     async function cargarProductos() {
       mostrarMensaje('Cargando productos...');
-
       try {
         const { data, error } = await db
           .from('productos')
           .select('*')
           .eq('Disponible', true);
-
         if (error) {
           console.error('Error al cargar productos:', error);
           mostrarMensaje('No pudimos cargar los productos en este momento. Intenta nuevamente más tarde.');
           return;
         }
-
         if (!data || data.length === 0) {
           productos = [];
           $('contador').textContent = '0 productos';
+          pintarOfertasDestacadas();
+          pintarCategorias();
           mostrarMensaje('Aún no hay productos disponibles.');
           return;
         }
-
         productos = data;
         pintarOfertasDestacadas();
         pintarCategorias();
@@ -1045,7 +1070,6 @@
         mostrarMensaje('Ocurrió un problema al conectar con el catálogo. Intenta nuevamente más tarde.');
       }
     }
-
     $('buscar').addEventListener('input', pintarProductos);
     cargarProductos();
   </script>
