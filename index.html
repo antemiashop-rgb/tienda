@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#ffffff">
-  <link rel="icon" type="image/png" sizes="512x512" href="favicon_antemia.png">
-  <link rel="apple-touch-icon" href="favicon_antemia.png">
+  <link rel="icon" type="image/png" href="favicon_antemia_completo.png">
+  <link rel="apple-touch-icon" href="favicon_antemia_completo.png">
   <meta name="description" content="Antemia: hogar, tecnología, regalos y más. Encuentra tus productos favoritos y pide por WhatsApp.">
   <title>Antemia | Hogar, tecnología, regalos y más</title>
   <!-- Google tag (gtag.js) -->
@@ -64,12 +64,21 @@
     .card{min-width:0;overflow:hidden;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 6px 22px rgba(43,26,48,.045);transition:transform .22s ease,box-shadow .22s ease}
     .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
     .galeria{position:relative;overflow:hidden;background:#f5f1f6}
-    .fotos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x;scroll-behavior:smooth}
+    .fotos{display:flex;flex-wrap:nowrap;width:100%;overflow-x:scroll;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x;scroll-behavior:smooth;scrollbar-width:none}
     .fotos::-webkit-scrollbar{display:none}
-    .fotos img{flex:0 0 100%;width:100%;height:255px;display:block;object-fit:contain;scroll-snap-align:center;background:#faf9fb;cursor:zoom-in;user-select:none;-webkit-user-drag:none}
+    .fotos img{flex:0 0 100%;min-width:100%;max-width:100%;width:100%;height:255px;display:block;object-fit:contain;scroll-snap-align:center;background:#faf9fb;cursor:zoom-in;user-select:none;-webkit-user-drag:none}
     .puntos{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:6px;pointer-events:none}
-    .punto{width:6px;height:6px;border-radius:50%;background:rgba(55,42,60,.25)}
+    .punto{width:6px;height:6px;border:0;padding:0;border-radius:50%;background:rgba(55,42,60,.25);cursor:pointer;pointer-events:auto}
     .punto.activo{width:17px;border-radius:10px;background:var(--purple)}
+    .galeria-flecha,.detalle-flecha{position:absolute;top:50%;z-index:3;transform:translateY(-50%);width:32px;height:32px;border:1px solid rgba(255,255,255,.85);border-radius:50%;background:rgba(35,25,40,.58);color:#fff;font-size:23px;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.16)}
+    .galeria-flecha.anterior,.detalle-flecha.anterior{left:8px}
+    .galeria-flecha.siguiente,.detalle-flecha.siguiente{right:8px}
+    .galeria-flecha[hidden],.detalle-flecha[hidden]{display:none}
+    .puntos{z-index:4}
+    .punto{border:0;padding:0;cursor:pointer;pointer-events:auto}
+    .product-detail-gallery-wrap{position:relative}
+    .product-detail-dot{cursor:pointer}
+
     .info{display:flex;flex-direction:column;flex:1;padding:16px}
     .cat{color:var(--purple);font-size:10px;font-weight:800;letter-spacing:1.15px;text-transform:uppercase}
     .info h3{margin:7px 0 0;color:var(--ink);font-size:16px;line-height:1.35}
@@ -132,9 +141,9 @@
     .product-detail-category{color:var(--purple);font-size:11px;font-weight:850;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
     .product-detail-description{color:#655d69;font-size:15px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;margin:18px 0}
     .product-detail-gallery-wrap{position:relative;margin:15px 0 22px}
-    .product-detail-gallery{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x;border-radius:14px;background:#faf8fb}
+    .product-detail-gallery{display:flex;flex-wrap:nowrap;width:100%;gap:0;overflow-x:scroll;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x;border-radius:14px;background:#faf8fb}
     .product-detail-gallery::-webkit-scrollbar{display:none}
-    .product-detail-gallery img{flex:0 0 100%;width:100%;height:340px;object-fit:contain;scroll-snap-align:center;background:#faf8fb;border:1px solid var(--line);border-radius:13px;cursor:zoom-in;user-select:none;-webkit-user-drag:none}
+    .product-detail-gallery img{flex:0 0 100%;min-width:100%;max-width:100%;width:100%;height:340px;object-fit:contain;scroll-snap-align:center;background:#faf8fb;border:1px solid var(--line);border-radius:13px;cursor:zoom-in;user-select:none;-webkit-user-drag:none}
     .product-detail-dots{display:flex;justify-content:center;gap:7px;margin-top:11px}
     .product-detail-dot{width:7px;height:7px;border:0;border-radius:50%;padding:0;background:#d8cbdc}
     .product-detail-dot.activo{width:19px;border-radius:8px;background:var(--purple)}
@@ -308,33 +317,34 @@
       document.body.style.overflow = $('product-modal').classList.contains('abierto') ? 'hidden' : '';
     }
 
-    // Distingue un deslizamiento horizontal de un toque para no abrir el zoom al cambiar de foto.
+    // Evita abrir el zoom cuando el usuario acaba de deslizar una galería.
     let gestoGaleria = null;
+    let ignorarClickHasta = 0;
     document.addEventListener('pointerdown', function(event) {
       const zona = event.target.closest('.fotos, .product-detail-gallery');
       if (!zona) return;
-      gestoGaleria = { zona, x: event.clientX, y: event.clientY, deslizado: false };
+      gestoGaleria = { zona, x: event.clientX, y: event.clientY, movido: false };
     }, {passive:true});
     document.addEventListener('pointermove', function(event) {
       if (!gestoGaleria) return;
-      if (Math.abs(event.clientX - gestoGaleria.x) > 9 || Math.abs(event.clientY - gestoGaleria.y) > 9) {
-        gestoGaleria.deslizado = true;
-      }
+      const dx = Math.abs(event.clientX - gestoGaleria.x);
+      const dy = Math.abs(event.clientY - gestoGaleria.y);
+      if (dx > 10 || dy > 10) gestoGaleria.movido = true;
     }, {passive:true});
     document.addEventListener('pointerup', function() {
-      if (!gestoGaleria) return;
-      if (gestoGaleria.deslizado) gestoGaleria.zona.dataset.swiped = 'true';
+      if (gestoGaleria && gestoGaleria.movido) ignorarClickHasta = Date.now() + 450;
       gestoGaleria = null;
     }, {passive:true});
     document.addEventListener('pointercancel', function() { gestoGaleria = null; }, {passive:true});
 
     document.addEventListener('click', function(event) {
-      const zona = event.target.closest('.fotos, .product-detail-gallery');
-      if (zona && zona.dataset.swiped === 'true') {
-        delete zona.dataset.swiped;
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        return;
+      if (Date.now() < ignorarClickHasta) {
+        const galeria = event.target.closest('.fotos, .product-detail-gallery');
+        if (galeria) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          return;
+        }
       }
       const imagen = event.target.closest('.fotos img, .product-detail-gallery img, .offer-image');
       if (imagen && imagen.src && imagen.style.display !== 'none') {
@@ -366,6 +376,21 @@
       }
     });
 
+    function actualizarCarruselDetalle() {
+      const galeria = document.querySelector('.product-detail-gallery');
+      if (!galeria) return;
+      const wrap = galeria.parentElement;
+      const total = galeria.querySelectorAll('img').length;
+      const flechas = wrap.querySelectorAll('.detalle-flecha');
+      const puntos = wrap.querySelectorAll('.product-detail-dot');
+      if (total < 2) {
+        flechas.forEach(b => b.hidden = true);
+        const fila = wrap.querySelector('.product-detail-dots');
+        if (fila) fila.hidden = true;
+      }
+      puntos.forEach((p, i) => p.classList.toggle('activo', i === Math.round(galeria.scrollLeft / (galeria.clientWidth || 1))));
+    }
+
     function abrirDetalleProducto(producto) {
       if (!producto) return;
 
@@ -396,30 +421,53 @@
           const img = document.createElement('img');
           img.src = url;
           img.alt = nombre + ' - fotografía ' + (indice + 1);
-          img.loading = 'lazy';
+          img.loading = indice === 0 ? 'eager' : 'lazy';
           img.onerror = () => {
             img.remove();
-            const punto = indicadores[indice];
-            if (punto) punto.remove();
+            actualizarCarruselDetalle();
           };
           galeria.appendChild(img);
         });
+
         if (fotos.length > 1) {
+          const anterior = document.createElement('button');
+          anterior.type = 'button';
+          anterior.className = 'detalle-flecha anterior';
+          anterior.setAttribute('aria-label', 'Ver foto anterior');
+          anterior.textContent = '‹';
+          const siguiente = document.createElement('button');
+          siguiente.type = 'button';
+          siguiente.className = 'detalle-flecha siguiente';
+          siguiente.setAttribute('aria-label', 'Ver foto siguiente');
+          siguiente.textContent = '›';
+
           const puntos = document.createElement('div');
           puntos.className = 'product-detail-dots';
           fotos.forEach((_, indice) => {
-            const punto = document.createElement('span');
+            const punto = document.createElement('button');
+            punto.type = 'button';
             punto.className = 'product-detail-dot' + (indice === 0 ? ' activo' : '');
+            punto.setAttribute('aria-label', 'Ver fotografía ' + (indice + 1));
+            punto.addEventListener('click', () => galeria.scrollTo({left: indice * galeria.clientWidth, behavior: 'smooth'}));
             puntos.appendChild(punto);
             indicadores.push(punto);
           });
+
+          const irA = (delta) => {
+            const ancho = galeria.clientWidth || 1;
+            const actual = Math.round(galeria.scrollLeft / ancho);
+            const destino = (actual + delta + galeria.children.length) % galeria.children.length;
+            galeria.scrollTo({left: destino * ancho, behavior: 'smooth'});
+          };
+          anterior.addEventListener('click', () => irA(-1));
+          siguiente.addEventListener('click', () => irA(1));
           galeria.addEventListener('scroll', () => {
             const ancho = galeria.clientWidth || 1;
             const actual = Math.max(0, Math.min(indicadores.length - 1, Math.round(galeria.scrollLeft / ancho)));
             indicadores.forEach((punto, indice) => punto.classList.toggle('activo', indice === actual));
           }, {passive:true});
-          galeriaWrap.appendChild(galeria);
-          galeriaWrap.appendChild(puntos);
+
+          galeriaWrap.append(galeria, anterior, siguiente, puntos);
         } else {
           galeriaWrap.appendChild(galeria);
         }
@@ -642,31 +690,68 @@
         const imagen = document.createElement('img');
         imagen.src = url;
         imagen.alt = nombre + (fotos.length > 1 ? ' - foto ' + (indice + 1) : '');
-        imagen.loading = 'lazy';
-        imagen.onerror = () => { imagen.style.display = 'none'; };
+        imagen.loading = indice === 0 ? 'eager' : 'lazy';
+        imagen.onerror = () => {
+          imagen.remove();
+          actualizarIndicadores();
+        };
         carrusel.appendChild(imagen);
       });
 
       galeria.appendChild(carrusel);
 
       if (fotos.length > 1) {
+        const anterior = document.createElement('button');
+        anterior.type = 'button';
+        anterior.className = 'galeria-flecha anterior';
+        anterior.setAttribute('aria-label', 'Ver foto anterior');
+        anterior.textContent = '‹';
+        const siguiente = document.createElement('button');
+        siguiente.type = 'button';
+        siguiente.className = 'galeria-flecha siguiente';
+        siguiente.setAttribute('aria-label', 'Ver foto siguiente');
+        siguiente.textContent = '›';
+
         const puntos = document.createElement('div');
         puntos.className = 'puntos';
         const indicadores = fotos.map((_, indice) => {
-          const punto = document.createElement('span');
+          const punto = document.createElement('button');
+          punto.type = 'button';
           punto.className = 'punto' + (indice === 0 ? ' activo' : '');
+          punto.setAttribute('aria-label', 'Ver foto ' + (indice + 1));
+          punto.addEventListener('click', (event) => {
+            event.stopPropagation();
+            carrusel.scrollTo({left: indice * carrusel.clientWidth, behavior: 'smooth'});
+          });
           puntos.appendChild(punto);
           return punto;
         });
 
-        carrusel.addEventListener('scroll', () => {
+        const irA = (delta) => {
+          const total = carrusel.querySelectorAll('img').length;
+          if (total < 2) return;
           const ancho = carrusel.clientWidth || 1;
-          const indiceActual = Math.max(0, Math.min(indicadores.length - 1,
-            Math.round(carrusel.scrollLeft / ancho)));
-          indicadores.forEach((punto, indice) => punto.classList.toggle('activo', indice === indiceActual));
-        }, {passive:true});
+          const actual = Math.round(carrusel.scrollLeft / ancho);
+          const destino = (actual + delta + total) % total;
+          carrusel.scrollTo({left: destino * ancho, behavior: 'smooth'});
+        };
+        anterior.addEventListener('click', (event) => { event.stopPropagation(); irA(-1); });
+        siguiente.addEventListener('click', (event) => { event.stopPropagation(); irA(1); });
 
-        galeria.appendChild(puntos);
+        const actualizarIndicadores = () => {
+          const total = carrusel.querySelectorAll('img').length;
+          const ancho = carrusel.clientWidth || 1;
+          const actual = Math.max(0, Math.min(total - 1, Math.round(carrusel.scrollLeft / ancho)));
+          indicadores.forEach((punto, indice) => {
+            punto.hidden = indice >= total;
+            punto.classList.toggle('activo', indice === actual);
+          });
+          anterior.hidden = siguiente.hidden = total < 2;
+          puntos.hidden = total < 2;
+        };
+        carrusel.addEventListener('scroll', actualizarIndicadores, {passive:true});
+        galeria.append(anterior, siguiente, puntos);
+        requestAnimationFrame(actualizarIndicadores);
       }
       return galeria;
     }
