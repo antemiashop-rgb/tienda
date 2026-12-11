@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/png" sizes="512x512" href="favicon_antemia.png">
+  <link rel="apple-touch-icon" href="favicon_antemia.png">
   <meta name="description" content="Antemia: hogar, tecnología, regalos y más. Encuentra tus productos favoritos y pide por WhatsApp.">
   <title>Antemia | Hogar, tecnología, regalos y más</title>
   <!-- Google tag (gtag.js) -->
@@ -62,9 +64,9 @@
     .card{min-width:0;overflow:hidden;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 6px 22px rgba(43,26,48,.045);transition:transform .22s ease,box-shadow .22s ease}
     .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
     .galeria{position:relative;overflow:hidden;background:#f5f1f6}
-    .fotos{display:flex;width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-snap-stop:always;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+    .fotos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x;scroll-behavior:smooth}
     .fotos::-webkit-scrollbar{display:none}
-    .fotos img{flex:0 0 100%;min-width:100%;width:100%;height:255px;display:block;object-fit:contain;scroll-snap-align:center;background:#faf9fb;cursor:zoom-in;user-select:none;-webkit-user-drag:none}
+    .fotos img{flex:0 0 100%;width:100%;height:255px;display:block;object-fit:contain;scroll-snap-align:center;background:#faf9fb;cursor:zoom-in;user-select:none;-webkit-user-drag:none}
     .puntos{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:6px;pointer-events:none}
     .punto{width:6px;height:6px;border-radius:50%;background:rgba(55,42,60,.25)}
     .punto.activo{width:17px;border-radius:10px;background:var(--purple)}
@@ -129,8 +131,13 @@
     .product-detail h2{margin:0 45px 10px 0;font-size:25px;line-height:1.3}
     .product-detail-category{color:var(--purple);font-size:11px;font-weight:850;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
     .product-detail-description{color:#655d69;font-size:15px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;margin:18px 0}
-    .product-detail-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0 22px}
-    .product-detail-gallery img{width:100%;height:190px;object-fit:contain;background:#faf8fb;border:1px solid var(--line);border-radius:13px;cursor:zoom-in}
+    .product-detail-gallery-wrap{position:relative;margin:15px 0 22px}
+    .product-detail-gallery{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x;border-radius:14px;background:#faf8fb}
+    .product-detail-gallery::-webkit-scrollbar{display:none}
+    .product-detail-gallery img{flex:0 0 100%;width:100%;height:340px;object-fit:contain;scroll-snap-align:center;background:#faf8fb;border:1px solid var(--line);border-radius:13px;cursor:zoom-in;user-select:none;-webkit-user-drag:none}
+    .product-detail-dots{display:flex;justify-content:center;gap:7px;margin-top:11px}
+    .product-detail-dot{width:7px;height:7px;border:0;border-radius:50%;padding:0;background:#d8cbdc}
+    .product-detail-dot.activo{width:19px;border-radius:8px;background:var(--purple)}
     .product-detail-price{color:var(--purple-dark);font-size:25px;font-weight:900;margin:15px 0}
     .product-detail-old-price{color:#99919d;font-size:15px;text-decoration:line-through;margin-left:8px}
     .product-detail-button{display:flex;width:100%;min-height:48px;align-items:center;justify-content:center;background:#20b968;color:white;text-decoration:none;border-radius:12px;font-weight:850;margin-top:18px}
@@ -166,8 +173,7 @@
       .product-modal{padding:10px}
       .product-modal-content{max-height:95vh;border-radius:17px}
       .product-detail{padding:19px}
-      .product-detail-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
-      .product-detail-gallery img{height:145px}
+      .product-detail-gallery img{height:250px}
       .product-detail h2{font-size:21px}
     }
     @media(max-width:380px){
@@ -302,46 +308,40 @@
       document.body.style.overflow = $('product-modal').classList.contains('abierto') ? 'hidden' : '';
     }
 
-    // Diferencia un toque de un deslizamiento en las fotos del producto.
-    let inicioToqueGaleria = null;
-    let ultimoMovimientoGaleria = false;
-
+    // Distingue un deslizamiento horizontal de un toque para no abrir el zoom al cambiar de foto.
+    let gestoGaleria = null;
     document.addEventListener('pointerdown', function(event) {
-      if (event.target.closest('.fotos')) {
-        inicioToqueGaleria = { x: event.clientX, y: event.clientY };
-        ultimoMovimientoGaleria = false;
-      } else {
-        inicioToqueGaleria = null;
+      const zona = event.target.closest('.fotos, .product-detail-gallery');
+      if (!zona) return;
+      gestoGaleria = { zona, x: event.clientX, y: event.clientY, deslizado: false };
+    }, {passive:true});
+    document.addEventListener('pointermove', function(event) {
+      if (!gestoGaleria) return;
+      if (Math.abs(event.clientX - gestoGaleria.x) > 9 || Math.abs(event.clientY - gestoGaleria.y) > 9) {
+        gestoGaleria.deslizado = true;
       }
-    }, { passive: true });
-
-    document.addEventListener('pointerup', function(event) {
-      if (!inicioToqueGaleria) return;
-      const distanciaX = Math.abs(event.clientX - inicioToqueGaleria.x);
-      const distanciaY = Math.abs(event.clientY - inicioToqueGaleria.y);
-      ultimoMovimientoGaleria = distanciaX > 8 || distanciaY > 8;
-      inicioToqueGaleria = null;
-    }, { passive: true });
-
-    document.addEventListener('pointercancel', function() {
-      inicioToqueGaleria = null;
-      ultimoMovimientoGaleria = false;
-    }, { passive: true });
+    }, {passive:true});
+    document.addEventListener('pointerup', function() {
+      if (!gestoGaleria) return;
+      if (gestoGaleria.deslizado) gestoGaleria.zona.dataset.swiped = 'true';
+      gestoGaleria = null;
+    }, {passive:true});
+    document.addEventListener('pointercancel', function() { gestoGaleria = null; }, {passive:true});
 
     document.addEventListener('click', function(event) {
-      const imagen = event.target.closest('.fotos img, .offer-image');
-      if (!imagen || !imagen.src || imagen.style.display === 'none') return;
-
-      if (imagen.closest('.fotos') && ultimoMovimientoGaleria) {
-        ultimoMovimientoGaleria = false;
+      const zona = event.target.closest('.fotos, .product-detail-gallery');
+      if (zona && zona.dataset.swiped === 'true') {
+        delete zona.dataset.swiped;
         event.preventDefault();
+        event.stopImmediatePropagation();
         return;
       }
-
-      ultimoMovimientoGaleria = false;
-      event.preventDefault();
-      abrirImagen(imagen.src, imagen.alt);
-    });
+      const imagen = event.target.closest('.fotos img, .product-detail-gallery img, .offer-image');
+      if (imagen && imagen.src && imagen.style.display !== 'none') {
+        event.preventDefault();
+        abrirImagen(imagen.src, imagen.alt);
+      }
+    }, true);
 
     $('zoom-cerrar').addEventListener('click', cerrarImagen);
     $('zoom-modal').addEventListener('click', function(event) {
@@ -385,8 +385,11 @@
       const titulo = document.createElement('h2');
       titulo.textContent = nombre;
 
+      const galeriaWrap = document.createElement('div');
+      galeriaWrap.className = 'product-detail-gallery-wrap';
       const galeria = document.createElement('div');
       galeria.className = 'product-detail-gallery';
+      const indicadores = [];
 
       if (fotos.length) {
         fotos.forEach((url, indice) => {
@@ -394,12 +397,35 @@
           img.src = url;
           img.alt = nombre + ' - fotografía ' + (indice + 1);
           img.loading = 'lazy';
-          img.onerror = () => img.remove();
-          img.addEventListener('click', () => abrirImagen(url, nombre));
+          img.onerror = () => {
+            img.remove();
+            const punto = indicadores[indice];
+            if (punto) punto.remove();
+          };
           galeria.appendChild(img);
         });
+        if (fotos.length > 1) {
+          const puntos = document.createElement('div');
+          puntos.className = 'product-detail-dots';
+          fotos.forEach((_, indice) => {
+            const punto = document.createElement('span');
+            punto.className = 'product-detail-dot' + (indice === 0 ? ' activo' : '');
+            puntos.appendChild(punto);
+            indicadores.push(punto);
+          });
+          galeria.addEventListener('scroll', () => {
+            const ancho = galeria.clientWidth || 1;
+            const actual = Math.max(0, Math.min(indicadores.length - 1, Math.round(galeria.scrollLeft / ancho)));
+            indicadores.forEach((punto, indice) => punto.classList.toggle('activo', indice === actual));
+          }, {passive:true});
+          galeriaWrap.appendChild(galeria);
+          galeriaWrap.appendChild(puntos);
+        } else {
+          galeriaWrap.appendChild(galeria);
+        }
       } else {
         galeria.textContent = 'Imagen no disponible';
+        galeriaWrap.appendChild(galeria);
       }
 
       const descripcionCompleta = document.createElement('div');
@@ -441,7 +467,7 @@
       comprar.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(mensaje);
       comprar.textContent = 'Pedir por WhatsApp';
 
-      contenedor.append(cat, titulo, galeria, descripcionCompleta, disponibilidad, precioEl, comprar);
+      contenedor.append(cat, titulo, galeriaWrap, descripcionCompleta, disponibilidad, precioEl, comprar);
       $('product-modal').classList.add('abierto');
       $('product-modal').setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
@@ -449,18 +475,8 @@
     }
 
     function normalizar(valor) {
-      const texto = (valor || '').toString();
-
-      // Lee solo el texto visible si el proveedor envía etiquetas HTML.
-      const documento = new DOMParser().parseFromString(texto, 'text/html');
-      const textoVisible = documento.body.textContent || '';
-
-      return textoVisible.toLocaleLowerCase('es')
-        .normalize('NFKD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[\u200B-\u200D\uFEFF]/g, '')
-        .replace(/\s+/g, ' ')
-        .trim();
+      return (valor || '').toString().toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     }
 
     function mostrarMensaje(texto) {
